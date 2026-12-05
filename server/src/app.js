@@ -1,11 +1,14 @@
 const express = require('express');
 const cors = require('cors');
+const hataYakalayici = require('./middlewares/hataYakalayici'); 
 
 const app = express();
+app.use('/api/auth', require('./routes/auth'));     
 app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => res.send('Sunucu çalışıyor'));
 app.use('/api', require('./routes/odalar'));
 
+app.use(hataYakalayici);      
 module.exports = app;

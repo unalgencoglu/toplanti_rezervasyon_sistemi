@@ -14,10 +14,5 @@ const ortak = {
 module.exports = {
   development: ortak,
   production: ortak,
-  // Testler ve CI için MySQL gerekmesin diye bellek içi SQLite
-  test: {
-    dialect: 'sqlite',
-    storage: ':memory:',
-    logging: false,
-  },
+  test: { ...ortak, database: process.env.DB_NAME_TEST },
 };

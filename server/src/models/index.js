@@ -2,10 +2,7 @@ const { Sequelize, DataTypes } = require('sequelize');
 
 const env = process.env.NODE_ENV || 'development';
 const config = require('../config/config.js')[env];
-
-const sequelize = config.dialect === 'sqlite'
-  ? new Sequelize({ dialect: 'sqlite', storage: config.storage, logging: false })
-  : new Sequelize(config.database, config.username, config.password, config);
+const sequelize = new Sequelize(config.database, config.username, config.password, config);
 
 const Calisan = require('./calisan')(sequelize, DataTypes);
 const Oda = require('./oda')(sequelize, DataTypes);

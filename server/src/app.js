@@ -8,7 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => res.send('Sunucu çalışıyor'));
-app.use('/api', require('./routes/odalar'));
+app.use('/api/odalar', require('./routes/odalar'));
 
 app.use(hataYakalayici);      
 module.exports = app;

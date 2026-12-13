@@ -10,6 +10,7 @@ app.use(express.json());
 app.get('/', (req, res) => res.send('Sunucu çalışıyor'));
 app.use('/api/odalar', require('./routes/odalar'));
 app.use('/api/toplantilar', require('./routes/toplantilar'));
+app.use('/api/calisanlar', require('./routes/calisanlar'));
 
 app.use(hataYakalayici);      
 module.exports = app;
